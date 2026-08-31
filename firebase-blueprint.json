@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and preference record for AutoGrade Studio",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address",
+          "maxLength": 256
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user",
+          "maxLength": 128
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar URL",
+          "maxLength": 512
+        },
+        "defaultFps": {
+          "type": "number",
+          "description": "Default export FPS preference (30, 59.94, or 60)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation ISO timestamp or server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update ISO timestamp or server timestamp"
+        }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "GradingProject": {
+      "title": "GradingProject",
+      "description": "Saved grading session including analysis stats, color correction, and preset",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Project unique document ID",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128
+        },
+        "videoName": {
+          "type": "string",
+          "description": "Source video file name",
+          "maxLength": 256
+        },
+        "videoDuration": {
+          "type": "number",
+          "description": "Video duration in seconds"
+        },
+        "videoResolution": {
+          "type": "string",
+          "description": "Resolution string e.g. 1920x1080",
+          "maxLength": 32
+        },
+        "nativeFps": {
+          "type": "number",
+          "description": "Original estimated FPS"
+        },
+        "presetId": {
+          "type": "string",
+          "description": "Selected color grading preset ID",
+          "maxLength": 64
+        },
+        "presetName": {
+          "type": "string",
+          "description": "Selected color grading preset name",
+          "maxLength": 128
+        },
+        "exposureEV": {
+          "type": "number",
+          "description": "Exposure EV adjustment value"
+        },
+        "tempCorrection": {
+          "type": "number",
+          "description": "Temperature correction shift"
+        },
+        "contrastFactor": {
+          "type": "number",
+          "description": "Contrast multiplication factor"
+        },
+        "saturationFactor": {
+          "type": "number",
+          "description": "Saturation multiplication factor"
+        },
+        "shadowsLift": {
+          "type": "number",
+          "description": "Shadow lift percentage"
+        },
+        "highlightsRecovery": {
+          "type": "number",
+          "description": "Highlights recovery percentage"
+        },
+        "isInterpolated60Fps": {
+          "type": "boolean",
+          "description": "Whether 60 FPS temporal interpolation was applied"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Project creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Project update timestamp"
+        }
+      },
+      "required": ["id", "userId", "videoName", "presetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user profile and preferences"
+    },
+    "/projects/{projectId}": {
+      "schema": "GradingProject",
+      "description": "Stores video grading projects created by users"
+    }
+  }
+}

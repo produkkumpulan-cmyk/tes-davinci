@@ -1,0 +1,8 @@
+{
+  "name": "Remix AutoGrade Studio",
+  "description": "Web app auto color correction, auto color grading, dan konversi frame rate video.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
